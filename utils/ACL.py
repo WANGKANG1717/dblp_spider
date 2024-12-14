@@ -7,7 +7,7 @@
 # @Brief    : 通过dblp爬取ACL论文到本地
 # Copyright 2024 WANGKANG, All Rights Reserved.
 
-from utils import *
+from utils.common import *
 
 
 def download(item):

@@ -6,8 +6,8 @@
 # @Filepath : main.py
 # @Brief    : 爬取dblp论文
 # Copyright 2024 WANGKANG, All Rights Reserved.
-from utils import *
-import ACL
+from utils.common import *
+import utils.ACL as ACL
 
 headers = {
     "Accept": "text/html, */*; q=0.01",
@@ -60,7 +60,6 @@ def parse_search_html(html_):
 
 
 if __name__ == "__main__":
-    ...
     flag, html = search_dblp("Retrieval-Augmented Generation streamid:conf/acl: ", debug=True)
     if flag:
         res = parse_search_html(html)
