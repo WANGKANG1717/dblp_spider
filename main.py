@@ -20,12 +20,12 @@ headers = {
 }
 
 
-def search_dblp(keyword, h="30", f="0", s="ydvspc", debug=False):
+def search_dblp(keyword, h="30", b="0", s="ydvspc", debug=False):
     """
     搜索dblp论文
     """
     url = "https://dblp.uni-trier.de/search/publ/inc"
-    params = {"q": keyword, "h": h, "f": f, "s": s}
+    params = {"q": keyword, "h": h, "b": b, "s": s}
     response = requests.get(url, headers=headers, params=params)
 
     if response.status_code == 200:
@@ -59,23 +59,30 @@ def parse_search_html(html_):
     return res
 
 
-def download_paper(keyword, h="30", f="0", s="ydvspc", debug=False):
-    flag, html = search_dblp(keyword=keyword, h=h, f=f, s=s, debug=debug)
-    if flag:
-        res = parse_search_html(html)
-    else:
-        print("请求失败")
-        exit(0)
-    for item in res:
-        if item["journal_name"] in ["acl", "emnlp", "naacl"]:
-            ACL.download(item)
-        elif item["journal_name"] == "sigir":
-            pass
-        elif item["journal_name"] == "icml":
-            pass
-        elif item["journal_name"] == "aaai":
-            pass
+def download_paper(keyword, h="30", s="ydvspc", debug=False):
+    idx = -1
+    while True:
+        idx += 1
+        flag, html = search_dblp(keyword=keyword, h=h, b=str(idx), s=s, debug=debug)
+        if flag:
+            res = parse_search_html(html)
+        else:
+            print("请求失败")
+            exit(0)
+        if len(res) == 0:
+            break
+        print(f"================ current_page: {idx} ================")
+        for item in res:
+            if item["journal_name"] in ["acl", "emnlp", "naacl"]:
+                ACL.download(item)
+            elif item["journal_name"] == "sigir":
+                pass
+            elif item["journal_name"] == "icml":
+                pass
+            elif item["journal_name"] == "aaai":
+                pass
+    print("下载完成")
 
 
 if __name__ == "__main__":
-    download_paper("Retrieval-Augmented Generation streamid:conf/emnlp: ", debug=True)
+    download_paper("Retrieval-Augmented Generation streamid:conf/naacl: ", debug=True)
