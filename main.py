@@ -60,17 +60,21 @@ def parse_search_html(html_):
 
 
 def download_paper(keyword, h="30", f="0", s="ydvspc", debug=False):
-    flag, html = search_dblp(keyword=-keyword, h=h, f=f, s=s, debug=debug)
+    flag, html = search_dblp(keyword=keyword, h=h, f=f, s=s, debug=debug)
     if flag:
         res = parse_search_html(html)
     else:
         print("请求失败")
         exit(0)
     for item in res:
-        if item["journal_name"] == "acl":
+        if item["journal_name"] in ["acl", "emnlp" "naacl"]:
             ACL.download(item)
-        elif item["journal_name"] == "emnlp":
-            ACL.download(item)
+        elif item["journal_name"] == "sigir":
+            pass
+        elif item["journal_name"] == "icml":
+            pass
+        elif item["journal_name"] == "aaai":
+            pass
 
 
 if __name__ == "__main__":
