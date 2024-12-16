@@ -59,8 +59,8 @@ def parse_search_html(html_):
     return res
 
 
-if __name__ == "__main__":
-    flag, html = search_dblp("Retrieval-Augmented Generation streamid:conf/acl: ", debug=True)
+def download_paper(keyword, h="30", f="0", s="ydvspc", debug=False):
+    flag, html = search_dblp(keyword=-keyword, h=h, f=f, s=s, debug=debug)
     if flag:
         res = parse_search_html(html)
     else:
@@ -69,3 +69,9 @@ if __name__ == "__main__":
     for item in res:
         if item["journal_name"] == "acl":
             ACL.download(item)
+        elif item["journal_name"] == "emnlp":
+            ACL.download(item)
+
+
+if __name__ == "__main__":
+    download_paper("Retrieval-Augmented Generation streamid:conf/emnlp: ")
