@@ -67,7 +67,7 @@ def download_paper(keyword, h="30", f="0", s="ydvspc", debug=False):
         print("请求失败")
         exit(0)
     for item in res:
-        if item["journal_name"] in ["acl", "emnlp" "naacl"]:
+        if item["journal_name"] in ["acl", "emnlp", "naacl"]:
             ACL.download(item)
         elif item["journal_name"] == "sigir":
             pass
@@ -78,4 +78,4 @@ def download_paper(keyword, h="30", f="0", s="ydvspc", debug=False):
 
 
 if __name__ == "__main__":
-    download_paper("Retrieval-Augmented Generation streamid:conf/emnlp: ")
+    download_paper("Retrieval-Augmented Generation streamid:conf/emnlp: ", debug=True)
