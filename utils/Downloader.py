@@ -59,6 +59,9 @@ class Downloader:
         if not os.path.exists(save_dir):
             os.makedirs(save_dir)
 
+        if not name:
+            raise
+        
         file_path = os.path.join(save_dir, name)
 
         if os.path.exists(file_path):
