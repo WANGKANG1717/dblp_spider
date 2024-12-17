@@ -84,7 +84,7 @@ class Downloader:
         pdf_download_url = self.get_pdf_download_url(item["url"])
         pdf_file_name = self.get_pdf_name(item["title"], pdf_download_url)
         print("下载链接：", pdf_download_url)
-        print("文件名：", pdf_file_name)
+        # print("文件名：", pdf_file_name)
         flag = self.download_file(pdf_download_url, pdf_file_name)
         if flag:
             print("下载成功")
