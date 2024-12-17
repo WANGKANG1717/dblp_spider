@@ -28,3 +28,6 @@ class ACL(Downloader):
         html = etree.HTML(html_)
         pdf_download_url = html.xpath(xpath_pdf_download_url)[0]
         return pdf_download_url
+
+    def get_pdf_name(self, title, url):
+        return self.convert_to_chinese_punctuation(title) + url.split("/")[-1]
