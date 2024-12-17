@@ -20,8 +20,6 @@ class IEEE(Downloader):
         if resp.status_code != 200:
             print("访问失败")
             return None
-        with open("ieee.html", "w", encoding="utf-8") as f:
-            f.write(resp.text)
         # 解析html，获取pdf链接
         html_ = resp.text
         res_download_url = re.search(r'"pdfUrl":"(.*?)"', html_, re.M)

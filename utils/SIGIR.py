@@ -20,8 +20,6 @@ class SIGIR(Downloader):
         if resp.status_code != 200:
             print("访问失败")
             return None
-        with open("ieee.html", "w", encoding="utf-8") as f:
-            f.write(resp.text)
         # 解析html，获取pdf链接
         xpath_pdf_download_url = '//a[@class="btn btn--pdf red"]/@href'
         html_ = resp.text
