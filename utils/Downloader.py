@@ -10,6 +10,7 @@
 import requests
 from lxml import etree
 import os
+import re
 
 save_dir = "./papers"
 
@@ -29,7 +30,26 @@ class Downloader:
     def __init__(self):
         pass
 
-    def download_file(self, url):
+    def convert_to_chinese_punctuation(self, text):
+        punctuation_map = {
+            ".": "。",
+            "\\": "-",
+            "/": "-",
+            ":": "：",
+            "*": "_",
+            "?": "？",
+            '"': "'",
+            "<": "《",
+            ">": "》",
+            "|": "-",
+        }
+
+        for eng_punct, chi_punct in punctuation_map.items():
+            text = text.replace(eng_punct, chi_punct)
+
+        return text
+
+    def download_file(self, url, name=None):
         """
         下载文件
         """
@@ -39,7 +59,7 @@ class Downloader:
         if not os.path.exists(save_dir):
             os.makedirs(save_dir)
 
-        file_path = os.path.join(save_dir, url.split("/")[-1])
+        file_path = os.path.join(save_dir, name)
 
         if os.path.exists(file_path):
             print("文件已存在")
@@ -59,9 +79,10 @@ class Downloader:
         # print(item)
         print("正在下载：", item["title"])
         pdf_download_url = self.get_pdf_download_url(item["url"])
-
+        pdf_file_name = self.get_pdf_name(item["title"], pdf_download_url)
         print("下载链接：", pdf_download_url)
-        flag = self.download_file(pdf_download_url)
+        print("文件名：", pdf_file_name)
+        flag = self.download_file(pdf_download_url, pdf_file_name)
         if flag:
             print("下载成功")
         else:
@@ -71,5 +92,11 @@ class Downloader:
     def get_pdf_download_url(self, url):
         """
         获取pdf下载链接
+        """
+        ...
+
+    def get_pdf_name(self, title, url):
+        """
+        获取pdf文件名
         """
         ...
