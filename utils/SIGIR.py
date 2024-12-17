@@ -32,6 +32,3 @@ class SIGIR(Downloader):
         else:
             pdf_download_url = None
         return pdf_download_url
-
-    def get_pdf_name(self, title, url):
-        return self.convert_to_chinese_punctuation(title) + ".pdf"
