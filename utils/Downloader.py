@@ -61,7 +61,7 @@ class Downloader:
 
         if not name:
             raise
-        
+
         file_path = os.path.join(save_dir, name)
 
         if os.path.exists(file_path):
@@ -102,4 +102,4 @@ class Downloader:
         """
         获取pdf文件名
         """
-        ...
+        return self.convert_to_chinese_punctuation(title) + ".pdf"

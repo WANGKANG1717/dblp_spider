@@ -15,9 +15,6 @@ class ACL(Downloader):
         pass
 
     def get_pdf_download_url(self, url):
-        """
-        访问url，获取pdf链接
-        """
         xpath_pdf_download_url = '//div[@class="acl-paper-link-block"]/a[@class="btn btn-primary"]/@href'
         resp = requests.get(url, headers=headers)
         if resp.status_code != 200:
